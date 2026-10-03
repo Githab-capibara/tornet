@@ -46,5 +46,5 @@ Maintain a canonical list of project principles covering documentation updates, 
 ## References
 
 - [Contributing](01-contributing.md)
-- Repository root `AGENTS.md` — the machine-readable contract these principles come from
+- [AGENTS.md](../AGENTS.md) — agent-facing copy of these principles (keep in sync)
 - [ADR-01](../adr/01-record-architecture-decisions.md) — how architecture decisions are recorded

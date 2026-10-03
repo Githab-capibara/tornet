@@ -24,3 +24,9 @@ This directory contains **deep dives** into TorNet runtime mechanisms — how ea
 | [15-ip-geolocation.md](15-ip-geolocation.md) | IP geolocation, country-name resolution, and supported-country list |
 
 Use [`template.md`](template.md) as the starting point for a new mechanism document.
+
+## Cross-references
+
+- → [IP rotation mechanism](01-ip-rotation.md) — Tor control port IP rotation
+- → [Kill switch mechanism](02-kill-switch.md) — iptables kill switch
+- → [Dependency checker](05-dependency-checker.md) — Cross-distro detection

@@ -15,3 +15,9 @@ and [`adr/`](../adr/) ("why the decisions were made").
 | [03-configuration-layout.md](03-configuration-layout.md) | `~/.tornet/` layout, config files, and the dual installer |
 
 Use [`template.md`](template.md) as the starting point for a new architecture document.
+
+## Cross-references
+
+- → [IP rotation mechanism](../mechanisms/01-ip-rotation.md)
+- → [Record architecture decisions](../adr/01-record-architecture-decisions.md)
+- → [Engagement workflow deep dive](../pipeline/04-workflow-deep-dive.md)

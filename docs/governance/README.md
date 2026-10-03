@@ -13,3 +13,11 @@ This directory contains **governance** documents for TorNet — policies, contri
 | [04-project-principles.md](04-project-principles.md) | Canonical project working principles |
 
 Use [`template.md`](template.md) as the starting point for a new governance document.
+
+## Cross-references
+
+- → [Contributing guide](01-contributing.md)
+- → [Code of conduct](02-code-of-conduct.md)
+- → [Security policy](03-security-policy.md)
+- → [Project principles](04-project-principles.md)
+- → [Documentation root](../README.md)

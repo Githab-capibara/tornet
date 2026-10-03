@@ -14,6 +14,10 @@
 TorNet is a privacy-focused tool that automates IP address rotation using Tor.  
 It is designed to improve anonymity, security, and resistance to tracking across multiple platforms.
 
+<p align="center">
+  <img src="docs/architecture/hero.svg" alt="TorNet — automated IP rotation over the Tor network" width="820"/>
+</p>
+
 </div>
 
 <p align="center">

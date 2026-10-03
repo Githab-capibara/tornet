@@ -15,3 +15,11 @@ this tool" — from first install to troubleshooting.
 | [05-troubleshooting.md](05-troubleshooting.md) | Common errors and recovery steps |
 
 Use [`template.md`](template.md) as the starting point for a new usage guide.
+
+## Cross-references
+
+- → [Getting started](01-getting-started.md) — first engagement in ~5 minutes
+- → [IP rotation mechanism](../mechanisms/01-ip-rotation.md) — how `--change` works under the hood
+- → [Country exit nodes](../mechanisms/06-country-exitnodes.md) — what `--country` writes to torrc
+- → [System overview](../architecture/01-system-overview.md) — components and data flow
+- → [Documentation root](../README.md)

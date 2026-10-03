@@ -1,9 +1,8 @@
 # TorNet Documentation
+
 - **Authors:** @Githab-capibara
 
 Canonical documentation index for **TorNet** — privacy-focused CLI for automated IP rotation via Tor.
-
-All docs are GitHub-native Markdown in this `docs/` tree.
 
 ## Start here
 
@@ -26,7 +25,7 @@ All docs are GitHub-native Markdown in this `docs/` tree.
 | [`governance/`](governance/) | Contributing, code of conduct, security policy, project principles |
 | [`mechanisms/`](mechanisms/) | 15 runtime mechanisms deep dives |
 | [`pipeline/`](pipeline/) | Engagement workflow, CI gates, agent orchestration |
-| [`security/`](security/) | Threat model, disclosure, audit procedure, kill switch audit, guardrails |
+| [`security/`](security/) | Threat model, disclosure, audit procedure, guardrails |
 | [`usage/`](usage/) | Operator guides: install, commands, troubleshooting |
 
 ## Key entry points
@@ -49,3 +48,27 @@ All docs are GitHub-native Markdown in this `docs/` tree.
 - [Security Policy](governance/03-security-policy.md)
 - [Project Principles](governance/04-project-principles.md)
 - [License MIT](../LICENSE)
+
+## Badges and visual anchors
+
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![GitHub Stars](https://img.shields.io/github/stars/ByteBreach/tornet?style=social)
+![Contributors](https://img.shields.io/github/contributors/ByteBreach/tornet)
+![Docs](https://img.shields.io/readthedocs/tornet?label=docs)
+![Website](https://img.shields.io/website?url=https%3A%2F%2Fgithub.com%2FByteBreach%2Ftornet)
+![Live app](https://img.shields.io/badge/app-TorNet-blue)
+
+<p align="center">
+  <img src="architecture/overview.svg" alt="TorNet architecture overview" width="760"/>
+</p>
+
+<p align="center">
+  <img src="architecture/benchmark.svg" alt="TorNet benchmark donut chart"/>
+</p>
+
+## Cross-references
+
+- → [Engagement workflow deep dive](pipeline/04-workflow-deep-dive.md)
+- → [Architecture overview](architecture/01-system-overview.md)
+- → [Security guard docs](security/05-guard.md)
+- → [IP rotation mechanism](mechanisms/01-ip-rotation.md)

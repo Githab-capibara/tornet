@@ -20,6 +20,11 @@ belongs in an ADR.
 
 | File | Purpose |
 |------|---------|
-| _(no design notes yet)_ | First research note starts as `01-…` |
+| [01-newnym-control-port-research.md](01-newnym-control-port-research.md) | Control-port `NEWNYM` vs service restart — research behind ADR-02 |
 
 Use [`template.md`](template.md) as the starting point for a new design document.
+
+## Cross-references
+
+- → [Design document template](template.md) — canonical copy-from template
+- → [ADR Index](../adr/README.md) — when a design note becomes a decision

@@ -13,3 +13,9 @@ This directory documents the **engagement and development pipeline** for TorNet 
 | [04-workflow-deep-dive.md](04-workflow-deep-dive.md) | Detailed step-by-step engagement workflow |
 
 Use [`template.md`](template.md) as the starting point for a new pipeline document.
+
+## Cross-references
+
+- → [Engagement workflow deep dive](04-workflow-deep-dive.md) — full step-by-step flow
+- → [CI gate and quality tiers](02-ci-gate-and-quality-tiers.md) — blast-radius model
+- → [Contributing](../governance/01-contributing.md) — how contributions start
