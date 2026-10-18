@@ -1,4 +1,5 @@
 # Architecture Decision Records
+
 - **Authors:** @Githab-capibara
 
 This directory contains the **Architecture Decision Records** (ADRs) for

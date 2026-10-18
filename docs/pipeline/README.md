@@ -1,4 +1,5 @@
 # Pipeline
+
 - **Authors:** @Githab-capibara
 
 This directory documents the **engagement and development pipeline** for TorNet — how contributions flow from idea to merged PR, how CI gates quality, and how the project orchestrates multi-agent workflows.
@@ -11,6 +12,7 @@ This directory documents the **engagement and development pipeline** for TorNet 
 | [02-ci-gate-and-quality-tiers.md](02-ci-gate-and-quality-tiers.md) | CI checks, code review tiers, and the blast-radius model |
 | [03-agent-orchestration.md](03-agent-orchestration.md) | How AI agents coordinate on multi-step tasks |
 | [04-workflow-deep-dive.md](04-workflow-deep-dive.md) | Detailed step-by-step engagement workflow |
+| [05-model-routing-todo.md](05-model-routing-todo.md) | Model routing plan (OpenCode + HNC) and research pipeline todo |
 
 Use [`template.md`](template.md) as the starting point for a new pipeline document.
 

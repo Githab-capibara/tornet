@@ -12,7 +12,7 @@ Maintenance of TorNet is increasingly delegated to AI coding agents. An
 undisciplined agent can silently mutate `tornet/tornet.py` without updating
 the corresponding mechanism doc, or rewrite `README.md` licensing claims, or
 close an issue without a commit. The project codifies the agent contract in
-`AGENTS.md` at the repository root; this document explains how that contract
+`AGENTS.md` in `docs/`; this document explains how that contract
 is orchestrated on multi-step tasks.
 
 ## Process
@@ -54,6 +54,6 @@ Agent runs follow a fixed pipeline of principles (all defined in
 
 ## References
 
-- Repository root `AGENTS.md` (the contract itself)
+- [`AGENTS.md`](../AGENTS.md) in `docs/` (the contract itself)
 - [01-engagement-workflow.md](01-engagement-workflow.md)
 - [04-workflow-deep-dive.md](04-workflow-deep-dive.md)

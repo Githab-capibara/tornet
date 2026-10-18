@@ -23,7 +23,7 @@ Canonical documentation index for **TorNet** — privacy-focused CLI for automat
 | [`architecture/`](architecture/) | System structure, Tor integration, configuration layout |
 | [`design/`](design/) | Research notes and pre-decision studies |
 | [`governance/`](governance/) | Contributing, code of conduct, security policy, project principles |
-| [`mechanisms/`](mechanisms/) | 15 runtime mechanisms deep dives |
+| [`mechanisms/`](mechanisms/) | 16 runtime mechanisms deep dives |
 | [`pipeline/`](pipeline/) | Engagement workflow, CI gates, agent orchestration |
 | [`security/`](security/) | Threat model, disclosure, audit procedure, guardrails |
 | [`usage/`](usage/) | Operator guides: install, commands, troubleshooting |
@@ -48,6 +48,7 @@ Canonical documentation index for **TorNet** — privacy-focused CLI for automat
 - [Security Policy](governance/03-security-policy.md)
 - [Project Principles](governance/04-project-principles.md)
 - [License MIT](../LICENSE)
+- **Naming exception:** `AGENTS.md` is intentionally uppercase (service file, same class as `README.md`); every other doc under `docs/` is lowercase + numbered.
 
 ## Badges and visual anchors
 

@@ -4,6 +4,10 @@
 
 Canonical copy: [04-project-principles.md](governance/04-project-principles.md) — keep both in sync.
 
+> **Naming exception:** this file is intentionally uppercase `AGENTS.md`
+> (same class of service file as `README.md`) so agents auto-discover it;
+> rule 10's lowercase rule applies to all other documents under `docs/`.
+
 You must always follow these principles:
 
 1. Do not be lazy! Always work at maximum effort!

@@ -1,4 +1,5 @@
 # Mechanisms
+
 - **Authors:** @Githab-capibara
 
 This directory contains **deep dives** into TorNet runtime mechanisms — how each feature works under the hood.
@@ -22,6 +23,7 @@ This directory contains **deep dives** into TorNet runtime mechanisms — how ea
 | [13-json-output.md](13-json-output.md) | `--json` machine-readable output contracts |
 | [14-startup-checks.md](14-startup-checks.md) | Gate sequence, exit codes, and privilege model |
 | [15-ip-geolocation.md](15-ip-geolocation.md) | IP geolocation, country-name resolution, and supported-country list |
+| [16-banner.md](16-banner.md) | ASCII startup banner, skipped in `--json` mode |
 
 Use [`template.md`](template.md) as the starting point for a new mechanism document.
 

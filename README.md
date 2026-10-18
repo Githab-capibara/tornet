@@ -1,4 +1,5 @@
 # TorNet v2.0.2
+
 <div align="center">
 
 ![TorNet Banner](https://img.shields.io/badge/TorNet-2.0.2-blue)
@@ -446,7 +447,7 @@ MIT License - see LICENSE file.
 | [Configuration](docs/usage/04-configuration.md) | YAML/JSON config format |
 | [Troubleshooting](docs/usage/05-troubleshooting.md) | Exit codes and common fixes |
 | [Architecture](docs/architecture/01-system-overview.md) | System structure and data flow |
-| [Mechanisms Index](docs/mechanisms/README.md) | 15 runtime deep dives |
+| [Mechanisms Index](docs/mechanisms/README.md) | 16 runtime deep dives |
 | [Security](docs/security/README.md) | Threat model, disclosure, audit procedures |
 | [Pipeline](docs/pipeline/README.md) | Engagement workflow, CI gates, agent orchestration |
 | [Governance](docs/governance/README.md) | Contributing, code of conduct, project principles |
