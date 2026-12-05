@@ -1,0 +1,14 @@
+# Repository-specific Pysa models.
+#
+# Treat command-line arguments as user-controlled and flag flows into process
+# execution APIs. The models intentionally cover only the APIs used by TorNet.
+
+def argparse.ArgumentParser.parse_args() -> TaintSource[CLIUserControlled]: ...
+
+def os.system(command: TaintSink[RemoteCodeExecution]): ...
+
+def subprocess.run(
+    args: TaintSink[RemoteCodeExecution],
+    *args,
+    **kwargs,
+): ...

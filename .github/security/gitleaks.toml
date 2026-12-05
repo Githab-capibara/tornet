@@ -1,0 +1,4 @@
+title = "TorNet Gitleaks configuration"
+
+[extend]
+useDefault = true

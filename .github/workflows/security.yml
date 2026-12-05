@@ -1,0 +1,190 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sast:
+    name: SAST (Semgrep, Bandit)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install SAST tools
+        run: python -m pip install semgrep==1.183.0 bandit==1.9.4
+
+      - name: Run Semgrep
+        run: >-
+          semgrep scan
+          --config p/python
+          --config p/security-audit
+          --error
+          --metrics=off
+          --exclude=tornet.egg-info
+          tornet
+
+      - name: Run Bandit
+        run: bandit -r tornet -ll -q
+
+  taint:
+    name: Taint analysis (Pysa)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Install Pysa
+        run: python -m pip install pyre-check==0.9.23 click==8.0.4
+
+      - name: Run Pysa
+        run: >-
+          pyre --source-directory tornet analyze
+          --taint-models-path .github/security/pysa
+          --save-results-to pysa-results
+
+      - name: Fail on Pysa findings
+        run: python .github/scripts/fail-on-pysa.py pysa-results/taint-output.json
+
+  secrets:
+    name: Secret scanning (Gitleaks, TruffleHog)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install Gitleaks
+        run: |
+          curl -fsSLo /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz' | sha256sum --check
+          tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks
+
+      - name: Run Gitleaks
+        run: gitleaks detect --config .github/security/gitleaks.toml --source . --redact --no-banner --exit-code 1
+
+      - name: Install TruffleHog
+        run: |
+          curl -fsSLo /tmp/trufflehog.tar.gz https://github.com/trufflesecurity/trufflehog/releases/download/v3.99.8/trufflehog_3.99.8_linux_amd64.tar.gz
+          echo '7c3b02f160f28929a467e29e20fba98746e0729f6e37c3c25761e4f8789abe08  /tmp/trufflehog.tar.gz' | sha256sum --check
+          tar -xzf /tmp/trufflehog.tar.gz -C /usr/local/bin trufflehog
+
+      - name: Run TruffleHog
+        run: |
+          set +e
+          trufflehog git "file://${PWD}" --since-commit HEAD~1 --only-verified --results=verified,unknown
+          status=$?
+          set -e
+          if [ "$status" -eq 183 ]; then
+            echo 'TruffleHog detected secrets.'
+            exit 1
+          fi
+          exit "$status"
+
+  dependencies:
+    name: Dependency audit (pip-audit, OSV-Scanner, Safety)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Export resolved dependencies
+        run: python -m pip freeze --exclude-editable | grep -v '^tornet==' > requirements-ci.txt
+
+      - name: Install pip-audit
+        run: python -m pip install pip-audit==2.10.1
+
+      - name: Run pip-audit
+        run: pip-audit -r requirements-ci.txt --strict --progress-spinner=off
+
+      - name: Install OSV-Scanner
+        run: |
+          curl -fsSLo /tmp/osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.0/osv-scanner_linux_amd64
+          echo '160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b  /tmp/osv-scanner' | sha256sum --check
+          install -m 0755 /tmp/osv-scanner /usr/local/bin/osv-scanner
+
+      - name: Run OSV-Scanner
+        run: osv-scanner scan source --lockfile requirements-ci.txt --format=table
+
+      - name: Install Safety
+        run: python -m pip install 'safety==2.3.1' 'packaging<22'
+
+      - name: Run Safety
+        run: safety check --full-report -r requirements-ci.txt
+
+  workflow-security:
+    name: Workflow security (actionlint, zizmor, poutine)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install actionlint
+        run: |
+          curl -fsSLo /tmp/actionlint.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz' | sha256sum --check
+          tar -xzf /tmp/actionlint.tar.gz -C /usr/local/bin actionlint
+
+      - name: Run actionlint
+        run: actionlint
+
+      - name: Install zizmor
+        run: |
+          curl -fsSLo /tmp/zizmor.tar.gz https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-x86_64-unknown-linux-gnu.tar.gz
+          echo 'bb110cc765eca9cd7efb2e284a956be5974c60027b0970f16397d86208a9957b  /tmp/zizmor.tar.gz' | sha256sum --check
+          tar -xzf /tmp/zizmor.tar.gz -C /usr/local/bin zizmor
+
+      - name: Run zizmor
+        run: zizmor --persona=auditor --format=plain .
+
+      - name: Install poutine
+        run: |
+          curl -fsSLo /tmp/poutine.tar.gz https://github.com/boostsecurityio/poutine/releases/download/v1.1.6/poutine_Linux_x86_64.tar.gz
+          echo 'abde716599a65608b023a69ed9316e5f083a7bca48612151c2720835883757ea  /tmp/poutine.tar.gz' | sha256sum --check
+          tar -xzf /tmp/poutine.tar.gz -C /usr/local/bin poutine
+
+      - name: Run poutine
+        run: poutine scan .github/workflows

@@ -1,0 +1,15 @@
+rules:
+  - id: tornet.command-injection
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      User-controlled command-line data may reach a process execution API.
+      Use an argument list without shell=True and validate every value.
+    pattern-sources:
+      - pattern: $PARSER.parse_args(...)
+    pattern-sinks:
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: os.system(...)
+    pattern-sanitizers:
+      - pattern: shlex.quote(...)
